@@ -1,0 +1,17 @@
+requests==2.33.0
+fastapi==0.109.2
+uvicorn==0.27.1
+pydantic==2.6.1
+python-dotenv==1.2.2
+# JWT verification against the realm JWKS (auth.py). The [crypto] extra pulls in
+# `cryptography`, which PyJWT needs for RS256: without it every verify raises
+# InvalidAlgorithmError instead of checking the signature.
+pyjwt[crypto]==2.10.1
+# Observability — OTLP traces+metrics to the OTel collector + a Prometheus /metrics endpoint.
+prometheus-client==0.20.0
+opentelemetry-sdk==1.25.0
+opentelemetry-exporter-otlp-proto-http==1.25.0
+opentelemetry-instrumentation-fastapi==0.46b0
+# Phase 12: client spans + traceparent on outgoing requests calls, and trace ids on log records.
+opentelemetry-instrumentation-requests==0.46b0
+opentelemetry-instrumentation-logging==0.46b0
