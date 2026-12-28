@@ -1,0 +1,22 @@
+requests==2.33.0
+# FastAPI floats so it can be updated; the floor is the last version tested here.
+# pydantic must float with it: newer FastAPI needs pydantic >= 2.9, and a pydantic pin
+# makes pip silently hold FastAPI back to an old release instead of failing.
+fastapi>=0.141.1
+# Floats like FastAPI (floor = last version tested here). [standard] adds uvloop and
+# httptools; the old 0.27.1 pin predated --timeout-graceful-shutdown fixes.
+uvicorn[standard]>=0.56.0
+pydantic>=2.14.4
+python-dotenv==1.2.2
+# JWT verification against the realm JWKS (auth.py). The [crypto] extra pulls in
+# `cryptography`, which PyJWT needs for RS256: without it every verify raises
+# InvalidAlgorithmError instead of checking the signature.
+pyjwt[crypto]==2.10.1
+# Observability — OTLP traces+metrics to the OTel collector + a Prometheus /metrics endpoint.
+prometheus-client==0.20.0
+opentelemetry-sdk==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1
+opentelemetry-instrumentation-fastapi==0.67b1
+# Phase 12: client spans + traceparent on outgoing requests calls, and trace ids on log records.
+opentelemetry-instrumentation-requests==0.67b1
+opentelemetry-instrumentation-logging==0.67b1
